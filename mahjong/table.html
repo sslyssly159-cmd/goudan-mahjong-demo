@@ -141,6 +141,72 @@ main{max-width:1240px;padding:20px}
 .tile{padding:3px}
 .mini{padding:2px}
 
+
+/* 真实麻将桌布局：东家在下，南家在右，西家在上，北家在左 */
+:root{--felt:#087343;--felt-dark:#075b35;--wood:#754522;--ivory:#fffdf0;--jade:#167449}
+body{background:radial-gradient(ellipse at 50% 45%,#e4dfd1 0,#c8c0ad 70%,#a9a18f 100%);color:#26251f}
+header{color:#f9f1dc;background:#5b3922;border:0;max-width:none;padding:13px max(18px,calc((100% - 1240px)/2));box-shadow:0 3px 9px #39241455}
+header a{color:#f7e6b5}
+main{max-width:1240px}
+.toolbar .pill{background:#f5f0e2;border:1px solid #b9a77d;color:#4b3927}
+.table{position:relative;display:block;min-height:720px;height:min(78vw,780px);max-height:780px;padding:0;overflow:hidden;border:16px solid #714725;border-radius:34px;background:radial-gradient(ellipse at center,#16834c 0,#08713e 58%,#075b35 100%);box-shadow:inset 0 0 0 3px #c69a5d,inset 0 0 0 7px #56351e,0 18px 35px #46352266}
+.table:before{content:"";position:absolute;inset:12px;border:2px solid #ffffff30;border-radius:22px;pointer-events:none}
+#opponents.seats{position:absolute;inset:15px;display:grid;grid-template-columns:1fr 1fr 1fr;grid-template-rows:100px 1fr 100px;gap:8px;z-index:2;pointer-events:none}
+#opponents .seat{min-width:0;min-height:0;padding:7px 10px;background:transparent;border:0;border-radius:8px;box-shadow:none;text-align:center;color:#fff8df}
+#opponents .seat b{font-size:15px;color:#fff1c9;text-shadow:0 1px 2px #003d24}
+#opponents .seat small{font-size:10px;color:#e4f3e7;text-shadow:0 1px 2px #003d24}
+#opponents .seat-1{grid-column:3;grid-row:2;align-self:center;justify-self:end;width:170px}
+#opponents .seat-2{grid-column:2;grid-row:1;align-self:start;justify-self:center;width:min(100%,360px)}
+#opponents .seat-3{grid-column:1;grid-row:2;align-self:center;justify-self:start;width:170px}
+#opponents .seat.active{background:#f5d98b22;outline:2px solid #f8d98b;box-shadow:0 0 15px #ffe8a044}
+.back-row{display:flex;justify-content:center;gap:2px;margin:5px auto;max-width:100%;overflow:hidden}
+.back-tile{display:block;flex:0 0 12px;width:12px;height:20px;border:1px solid #e5d4a4;border-radius:2px;background:linear-gradient(135deg,#237b50,#0b5637 55%,#063f2a);box-shadow:inset 0 0 0 1px #ffffff40,1px 2px 2px #003d24}
+.middle{position:absolute;inset:0;display:block;z-index:1}
+.wall{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:160px;padding:12px 10px;background:#075c37aa;border:1px solid #d7c18b88;border-radius:10px;color:#fff4d4;font-size:12px;box-shadow:0 4px 14px #003c2580}
+.wall strong{font-size:30px;color:#ffe2a0}
+.wall .hint{color:#e2efdc}
+.discard-grid{position:absolute;inset:0;display:grid;grid-template-columns:1fr 1.05fr 1fr;grid-template-rows:1fr 1.05fr 1fr;gap:5px;padding:105px 175px 120px;align-items:center;justify-items:center}
+.discard{width:100%;max-width:300px;min-height:90px;padding:6px;background:transparent;border:0;border-radius:0;box-shadow:none}
+.discard h3{margin:0 0 4px;padding:0;border:0;text-align:center;color:#fff0c4;font-size:11px;text-shadow:0 1px 2px #003d24}
+.discard .tiles{display:flex;justify-content:center;align-content:center;gap:2px;min-height:0}
+.discard.player-0{grid-column:2;grid-row:3;align-self:end}
+.discard.player-1{grid-column:3;grid-row:2;align-self:center}
+.discard.player-2{grid-column:2;grid-row:1;align-self:start}
+.discard.player-3{grid-column:1;grid-row:2;align-self:center}
+.discard .meld-row{border-top:1px solid #ffffff55;margin-top:4px;padding-top:4px}
+.discard .meld-label{color:#f4e6bd;text-align:center}
+.mini{width:23px;min-width:23px;height:32px;padding:1px;background:linear-gradient(145deg,#fffef8,#e6dfc9);border:1px solid #fff;border-radius:3px;box-shadow:0 1px 2px #003c2588;color:#26382d}
+.mini .tile-art{width:100%!important;height:100%!important}
+.status{position:absolute;z-index:3;bottom:10px;left:50%;transform:translateX(-50%);width:min(88%,520px);padding:8px 12px;background:#064d31dd;border:1px solid #d7c18b;border-radius:8px;color:#fff4d9;font-size:13px;box-shadow:0 3px 9px #003c2588}
+.hand-area{background:#e7dfcb;border:2px solid #8d7048;box-shadow:0 8px 20px #46352233}
+.hand-head b{color:#493722}
+.hand-head .pill{background:#f7f1e2;color:#59452c;border-color:#b8a47d}
+.hand{justify-content:center;gap:5px}
+.tile{width:clamp(42px,4.8vw,58px);height:clamp(62px,7vw,82px);padding:3px;border-radius:6px;background:linear-gradient(145deg,#fffef7 0,#f3eedf 70%,#d8ceb6 100%);border:1px solid #fff;box-shadow:0 3px 0 #b7aa8c,0 5px 8px #46352255;color:#28271f}
+.tile-art{display:block;width:100%;height:100%}
+.tile.selected{transform:translateY(-9px);outline:2px solid #c58b35}
+.btn{background:linear-gradient(145deg,#e9c982,#bd8b46);color:#392a18;box-shadow:0 3px 0 #8b6331}
+.btn.secondary{background:linear-gradient(145deg,#f4edda,#d8c8a5);border:1px solid #a68d61;color:#493722;box-shadow:0 2px 0 #aa9876}
+.hint{color:#6b5b43}
+.log{background:#f1ead9;color:#453a2b;border:1px solid #b8a47d}
+@media(max-width:700px){
+ .table{height:690px;min-height:690px;border-width:9px;border-radius:22px}
+ #opponents.seats{inset:8px;grid-template-rows:82px 1fr 78px}
+ #opponents .seat-1,#opponents .seat-3{width:112px}
+ #opponents .seat b{font-size:12px}
+ #opponents .seat small{font-size:9px}
+ .back-tile{flex-basis:8px;width:8px;height:15px}
+ .discard-grid{padding:88px 112px 104px;gap:2px}
+ .discard{min-height:68px;padding:2px}
+ .discard h3{font-size:9px}
+ .mini{width:18px;min-width:18px;height:25px}
+ .wall{width:104px;padding:7px 5px;font-size:10px}
+ .wall strong{font-size:23px}
+ .status{bottom:7px;width:92%;font-size:11px;padding:7px}
+ .hand{justify-content:flex-start;overflow-x:auto}
+ .tile{width:40px;height:59px}
+}
+
 </style></head><body><header><b>🀄 狗蛋的童年 · 云南七星烂麻将</b><a href="../index.html">返回麻将首页</a></header><main>
 <div class="toolbar"><div class="pill">四人本地试玩 · 你是东家</div><button class="btn secondary" id="restart">重新开局</button></div>
 <section class="table"><div class="seats" id="opponents"></div><div class="middle"><div class="wall" id="wallPanel"><strong id="wallCount">83</strong>剩余牌数<div id="turnLabel"></div><div class="hint">四家弃牌独立显示</div></div><div class="discard-grid" id="discardGrid"></div></div><div class="status" id="message"></div></section>
@@ -180,7 +246,7 @@ const color=t==="F"?"#18804b":t==="P"?"#2875aa":"#c33730";
 return svg('<text x="50" y="91" text-anchor="middle" font-size="'+(t==="P"?54:55)+'" font-weight="900" fill="'+color+'" font-family="Microsoft YaHei,SimHei,sans-serif">'+h+'</text>');
 }
 function log(s){logItems.unshift(s);logItems=logItems.slice(0,20);$("log").innerHTML=logItems.map(x=>"<div>"+x+"</div>").join("")}function say(s){$("message").textContent=s}
-function render(){$("wallCount").textContent=game.wall.length;$("handCount").textContent="（"+game.hands[0].length+"张）";$("phase").textContent=ended?"本局结束":phase==="human-discard"?"请出牌":phase==="human-win"?"可以胡牌":phase==="human-claim"?"选择副露":"AI行动中";$("turnLabel").textContent=ended?"牌局结束":phase.startsWith("human")?"轮到你":names[game.turn]+"行动";$("hand").innerHTML="";M.sortHand(game.hands[0]).forEach(t=>{const b=document.createElement("button");b.className="tile "+(t[0]==="m"?"red":t[0]==="s"?"green":"")+(selected===t?" selected":"");b.innerHTML=tileMarkup(t);b.disabled=phase!=="human-discard";b.onclick=()=>{if(selected===t){discardHuman();return}selected=t;render()};$("hand").appendChild(b)});$("discardBtn").disabled=phase!=="human-discard"||!selected;$("winBtn").disabled=phase!=="human-win";$("continueBtn").hidden=!(pendingWin||phase==="human-claim");$("claimActions").innerHTML="";if(phase==="human-claim"){claimOptions.forEach((c,i)=>{const b=document.createElement("button");b.className="btn secondary";b.textContent=c.type==="pong"?"碰":c.type==="kong"?"杠":"吃 "+c.tiles.map(M.tileLabel).join("、");b.onclick=()=>claimDiscard(i);$("claimActions").appendChild(b)});const p=document.createElement("button");p.className="btn secondary";p.textContent="不吃不碰，放过";p.onclick=passClaim;$("claimActions").appendChild(p)}$("discardGrid").innerHTML=game.seats.map((s,i)=>'<div class="discard player-'+i+'"><h3>'+names[i]+(game.turn===i&&!ended?" · 正在行动":"")+(i===0?" · 你的弃牌":" · 弃牌区") +'</h3><div class="tiles">'+game.discards[i].map(t=>'<span class="mini">'+tileMarkup(t)+'</span>').join("")+'</div><div class="meld-row"><div class="meld-label">副露 · '+game.melds[i].length+' 组</div><div class="tiles">'+game.melds[i].map(m=>m.tiles.map(t=>'<span class="mini">'+tileMarkup(t)+'</span>').join("")).join("")+'</div></div></div>').join("");$("opponents").innerHTML=game.seats.slice(1).map((s,i)=>'<div class="seat '+(game.turn===i+1&&!ended?"active":"")+'"><b>'+names[i+1]+'</b><small>'+game.hands[i+1].length+' 张手牌 · '+game.discards[i+1].length+' 张弃牌 · '+game.melds[i+1].length+' 组副露</small></div>').join("")}
+function render(){$("wallCount").textContent=game.wall.length;$("handCount").textContent="（"+game.hands[0].length+"张）";$("phase").textContent=ended?"本局结束":phase==="human-discard"?"请出牌":phase==="human-win"?"可以胡牌":phase==="human-claim"?"选择副露":"AI行动中";$("turnLabel").textContent=ended?"牌局结束":phase.startsWith("human")?"轮到你":names[game.turn]+"行动";$("hand").innerHTML="";M.sortHand(game.hands[0]).forEach(t=>{const b=document.createElement("button");b.className="tile "+(t[0]==="m"?"red":t[0]==="s"?"green":"")+(selected===t?" selected":"");b.innerHTML=tileMarkup(t);b.disabled=phase!=="human-discard";b.onclick=()=>{if(selected===t){discardHuman();return}selected=t;render()};$("hand").appendChild(b)});$("discardBtn").disabled=phase!=="human-discard"||!selected;$("winBtn").disabled=phase!=="human-win";$("continueBtn").hidden=!(pendingWin||phase==="human-claim");$("claimActions").innerHTML="";if(phase==="human-claim"){claimOptions.forEach((c,i)=>{const b=document.createElement("button");b.className="btn secondary";b.textContent=c.type==="pong"?"碰":c.type==="kong"?"杠":"吃 "+c.tiles.map(M.tileLabel).join("、");b.onclick=()=>claimDiscard(i);$("claimActions").appendChild(b)});const p=document.createElement("button");p.className="btn secondary";p.textContent="不吃不碰，放过";p.onclick=passClaim;$("claimActions").appendChild(p)}$("discardGrid").innerHTML=game.seats.map((s,i)=>'<div class="discard player-'+i+'"><h3>'+names[i]+(game.turn===i&&!ended?" · 正在行动":"")+(i===0?" · 你的弃牌":" · 弃牌区") +'</h3><div class="tiles">'+game.discards[i].map(t=>'<span class="mini">'+tileMarkup(t)+'</span>').join("")+'</div><div class="meld-row"><div class="meld-label">副露 · '+game.melds[i].length+' 组</div><div class="tiles">'+game.melds[i].map(m=>m.tiles.map(t=>'<span class="mini">'+tileMarkup(t)+'</span>').join("")).join("")+'</div></div></div>').join("");$("opponents").innerHTML=game.seats.slice(1).map((s,i)=>'<div class="seat seat-'+(i+1)+' '+(game.turn===i+1&&!ended?"active":"")+'"><b>'+names[i+1]+'</b><div class="back-row">'+Array.from({length:Math.min(game.hands[i+1].length,14)},()=>'<i class="back-tile"></i>').join("")+'</div><small>'+game.hands[i+1].length+' 张手牌 · '+game.discards[i+1].length+' 张弃牌 · '+game.melds[i+1].length+' 组副露</small></div>').join("")}
 function start(){game=M.createGame({roomId:"local",hostId:"local-player",mode:"four"});game.seats.forEach((s,i)=>{if(i){s.kind="ai";s.name=names[i];s.playerId=null}});selected=null;phase="human-discard";pendingWin=false;ended=false;pendingDiscard=null;claimOptions=[];pendingAIDiscard=null;logItems=[];log("新的一局开始，你是庄家，拿到14张牌。");say("你是庄家，请选择一张手牌打出。");render()}
 function draw(seat){if(!game.wall.length){ended=true;phase="ended";say("牌墙已摸完，本局黄庄。");log("牌墙摸完，流局。");return null}const t=game.wall.pop();game.hands[seat].push(t);return t}
 function checkHumanWin(){if(M.checkWin(game.hands[0],game.melds[0]).win){phase="human-win";say("检测到可胡牌！点击「胡牌」结束本局。");return true}return false}
