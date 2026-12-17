@@ -141,6 +141,25 @@ main{max-width:1240px;padding:20px}
 .tile{padding:3px}
 .mini{padding:2px}
 
+
+/* 弃牌区布局优化：固定桌面空间，牌多时在各家区域内滚动 */
+.table{height:560px;min-height:560px;grid-template-rows:auto minmax(0,1fr) auto;overflow:hidden}
+.middle{grid-template-rows:auto minmax(0,1fr);min-height:0;gap:9px}
+.discard-grid{grid-template-columns:repeat(2,minmax(0,1fr));grid-template-rows:repeat(2,minmax(0,1fr));min-height:0;gap:8px}
+.discard{height:100%;min-height:0;max-height:none;display:flex;flex-direction:column;overflow:hidden;padding:9px}
+.discard h3{flex:0 0 auto}
+.discard>.tiles{flex:1 1 auto;min-height:0;max-height:none;overflow-y:auto;overflow-x:hidden;align-content:flex-start;scrollbar-width:thin;scrollbar-color:#b18a4e #153c2b}
+.discard .mini{flex:0 0 30px;width:30px;min-width:30px;height:39px}
+.meld-row{flex:0 0 auto;max-height:65px;overflow:auto;scrollbar-width:thin}
+.meld-row .tiles{min-height:0;max-height:none;overflow:visible}
+@media(max-width:650px){
+ .table{height:520px;min-height:520px;grid-template-rows:auto minmax(0,1fr) auto}
+ .middle{grid-template-rows:auto minmax(0,1fr);min-height:0}
+ .discard-grid{grid-template-columns:repeat(2,minmax(0,1fr));grid-template-rows:repeat(2,minmax(0,1fr));min-height:0}
+ .discard{height:100%;min-height:0;padding:7px}
+ .discard .mini{flex-basis:25px;width:25px;min-width:25px;height:34px}
+ .meld-row{max-height:52px}
+}
 </style></head><body><header><b>🀄 狗蛋的童年 · 云南七星烂麻将</b><a href="../index.html">返回麻将首页</a></header><main>
 <div class="toolbar"><div class="pill">四人本地试玩 · 你是东家</div><button class="btn secondary" id="restart">重新开局</button></div>
 <section class="table"><div class="seats" id="opponents"></div><div class="middle"><div class="wall" id="wallPanel"><strong id="wallCount">83</strong>剩余牌数<div id="turnLabel"></div><div class="hint">四家弃牌独立显示</div></div><div class="discard-grid" id="discardGrid"></div></div><div class="status" id="message"></div></section>
