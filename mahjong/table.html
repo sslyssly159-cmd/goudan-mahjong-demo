@@ -177,9 +177,6 @@ const pts={
 9:[[23,28],[50,28],[77,28],[23,70],[50,70],[77,70],[23,112],[50,112],[77,112]]
 };
 return svg((pts[n]||pts[2]).map((p,i)=>{const red=(n===5&&i===2)||(n===7&&i===0)||(n===9&&[1,4,7].includes(i));const col=red?'#c83b32':(i%3===1?'#2879b9':'#25804b');return '<g><rect x="'+(p[0]-5)+'" y="'+(p[1]-17)+'" width="10" height="34" rx="5" fill="'+col+'" stroke="#155331" stroke-width="1.5"/><path d="M'+(p[0]-5)+' '+(p[1]-7)+'h10 M'+(p[0]-5)+' '+(p[1]+7)+'h10" stroke="#d8e9a5" stroke-width="2"/></g>'}).join(""));
-
-};
-return svg((pts[n]||pts[2]).map((p,i)=>'<g><rect x="'+(p[0]-5)+'" y="'+(p[1]-19)+'" width="10" height="38" rx="5" fill="'+(i%3===0?'#c74335':'#26804a')+'" stroke="#155331" stroke-width="1.5"/><path d="M'+(p[0]-5)+' '+(p[1]-8)+'h10 M'+(p[0]-5)+' '+(p[1]+8)+'h10" stroke="#d8e9a5" stroke-width="2"/></g>').join(""));
 }
 if(s==="m"){const chinese=["","一","二","三","四","五","六","七","八","九"][n]||String(n);return svg('<text x="50" y="62" text-anchor="middle" font-size="43" font-weight="900" fill="#253b32" font-family="KaiTi,STKaiti,serif">'+chinese+'</text><text x="50" y="112" text-anchor="middle" font-size="45" font-weight="900" fill="#c33730" font-family="KaiTi,STKaiti,serif">萬</text>');}
 const h={E:"東",S:"南",W:"西",N:"北",C:"中",F:"發",P:"白"}[t]||t;
