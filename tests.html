@@ -1,0 +1,22 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>麻将核心引擎自检</title><body style="font:16px system-ui;background:#10251e;color:#f5f1e5;padding:24px"><h1>麻将核心引擎自检</h1><pre id="out">测试中…</pre><script src="./engine.js"></script><script>
+const M=GouDanMahjong,results=[];function test(name,fn){try{fn();results.push("✓ "+name)}catch(e){results.push("✗ "+name+" — "+e.message)}}
+function ok(v,msg){if(!v)throw Error(msg||"断言失败")}
+test("136 张牌墙，每种牌四张",()=>{const w=M.createWall();ok(w.length===136);M.ALL_TILES.forEach(t=>ok(w.filter(x=>x===t).length===4,t))});
+test("四人发牌：庄家14张、闲家13张",()=>{const d=M.dealFour(()=>0.37,0);ok(d.hands[0].length===14);ok(d.hands.slice(1).every(h=>h.length===13));ok(d.wall.length===83)});
+test("七星烂识别",()=>{const h=["E","S","W","N","C","F","P","m1","m4","m7","s2","s5","p3","p6"];ok(M.isSevenStarLan(h))});
+test("七星烂必须门清",()=>{const h=["E","S","W","N","C","F","P","m1","m4","m7","s2","s5","p3","p6"];ok(!M.isSevenStarLan(h,[["m1","m2","m3"]]))});
+test("普通四面子一雀头胡牌",()=>{const h=["m1","m2","m3","m4","m5","m6","s2","s3","s4","p7","p8","p9","C","C"];ok(M.isStandardWin(h))});
+test("七小对识别",()=>{const h=["m1","m1","m3","m3","s2","s2","s4","s4","p5","p5","p7","p7","C","C"];ok(M.isSevenPairs(h))});
+test("房主可以选择 AI 补空位",()=>{let r=M.createRoom({roomId:"123456",hostId:"host"});r.seats[1]={seat:1,kind:"human",playerId:"p2",name:"玩家2",score:0,connected:true};r=M.removeHuman(r,"p2");r=M.hostReplaceWithAI(r,"host",1);ok(r.seats[1].kind==="ai")});
+test("非房主不能补 AI",()=>{const r=M.createRoom({roomId:"123456",hostId:"host"});let denied=false;try{M.hostReplaceWithAI(r,"guest",1)}catch(e){denied=true}ok(denied)});
+test("AI 胡牌不产生积分转移",()=>{const seats=[{kind:"human",playerId:"a"},{kind:"human",playerId:"b"},{kind:"ai"},{kind:"human",playerId:"c"}];ok(M.calculateWinTransfers({seats,winnerSeat:2,selfDraw:true,amount:2}).length===0)});
+test("真人点炮者为 AI 时不扣真人分",()=>{const seats=[{kind:"human",playerId:"a"},{kind:"ai"},{kind:"human",playerId:"c"},{kind:"human",playerId:"d"}];ok(M.calculateWinTransfers({seats,winnerSeat:0,payerSeat:1,amount:1}).length===0)});
+test("真人之间照常结算",()=>{const seats=[{kind:"human",playerId:"a",score:0},{kind:"human",playerId:"b",score:0},{kind:"ai",score:0},{kind:"human",playerId:"c",score:0}];const tr=M.calculateWinTransfers({seats,winnerSeat:0,payerSeat:1,amount:3});const next=M.applyTransfers(seats,tr);ok(next[0].score===3&&next[1].score===-3&&next[2].score===0)});
+test("碰牌条件",()=>ok(M.canPong(["m2","m2"],"m2")));
+test("杠牌条件",()=>ok(M.canKong(["C","C","C"],"C")));
+test("吃牌只允许相邻上家",()=>ok(M.availableClaims(["m2","m3"],"m1",{fromSeat:3,claimantSeat:0}).some(x=>x.type==="chow")&&!M.availableClaims(["m2","m3"],"m1",{fromSeat:2,claimantSeat:0}).some(x=>x.type==="chow")));
+test("字牌不能吃",()=>ok(M.chowOptions(["E","S"],"E").length===0));
+test("碰优先于吃",()=>{const o=M.availableClaims(["m1","m1","m2","m3"],"m1",{fromSeat:3,claimantSeat:0});ok(o.length===1&&o[0].type==="pong")});
+test("执行碰牌并记录来源座位",()=>{const r=M.applyClaim(["m1","m1","m4"],[],"m1",{type:"pong"},{fromSeat:2});ok(r.hand.length===1&&r.hand[0]==="m4"&&r.melds[0].fromSeat===2)});
+test("AI选择保留对子而非拆对子",()=>ok(M.chooseAIDiscard(["m1","m1","m2","m3","s5","s7","p1","p4","E"])!=="m1"));test("AI能识别接牌胡牌",()=>ok(M.chooseAIClaim(["m1","m2","m3","m4","m5","m6","s2","s3","s4","p7","p8","p9","C"],[],"C",{fromSeat:0,claimantSeat:1}).type==="win"));test("AI碰牌优先于吃牌",()=>ok(M.chooseAIClaim(["m1","m1","m2","m3"],[],"m1",{fromSeat:3,claimantSeat:0}).type==="pong"));test("AI能识别杠牌",()=>ok(M.chooseAIClaim(["C","C","C","m1","m2"],[],"C",{fromSeat:0,claimantSeat:1}).type==="kong"));document.getElementById("out").textContent=results.join("\n")+"\n\n"+results.filter(x=>x.startsWith("✓")).length+"/"+results.length+" 项通过";
+</script></body></html>
