@@ -160,6 +160,30 @@ main{max-width:1240px;padding:20px}
  .discard .mini{flex-basis:25px;width:25px;min-width:25px;height:34px}
  .meld-row{max-height:52px}
 }
+
+/* 弃牌展示重做：固定四家弃牌格，使用紧凑小牌网格 */
+.table{height:540px;min-height:540px;max-height:540px;grid-template-rows:auto minmax(0,1fr) auto;overflow:hidden}
+.middle{display:grid;grid-template-columns:minmax(0,1fr);grid-template-rows:auto minmax(0,1fr);min-width:0;min-height:0;overflow:hidden}
+.wall{min-width:0}
+.discard-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));grid-template-rows:repeat(2,minmax(0,1fr));gap:7px;min-width:0;min-height:0;overflow:hidden}
+.discard{display:flex;flex-direction:column;min-width:0;min-height:0;height:100%;max-height:100%;overflow:hidden;padding:7px}
+.discard h3{flex:0 0 auto;margin-bottom:5px;padding-bottom:4px;font-size:12px}
+.discard>.tiles{display:grid;grid-template-columns:repeat(auto-fill,25px);grid-auto-rows:34px;align-content:start;justify-content:start;gap:3px;flex:1 1 auto;min-width:0;min-height:0;max-height:none;overflow-y:auto;overflow-x:hidden;padding:2px;scrollbar-width:thin}
+.discard .mini{display:flex;align-items:center;justify-content:center;box-sizing:border-box;width:25px;min-width:25px;height:34px;min-height:34px;flex:0 0 25px;padding:1px;overflow:hidden}
+.discard .mini .tile-art{display:block;width:100%!important;height:100%!important;max-width:100%;max-height:100%;flex:0 0 100%}
+.meld-row{flex:0 0 auto;min-width:0;max-height:45px;overflow:auto;margin-top:4px;padding-top:4px}
+.meld-row .tiles{display:flex;flex-wrap:wrap;gap:3px;min-height:0;overflow:visible}
+.meld-row .mini{width:21px;min-width:21px;height:29px;min-height:29px;flex-basis:21px}
+@media(max-width:650px){
+ .table{height:500px;min-height:500px;max-height:500px;padding:8px;gap:8px}
+ .discard-grid{gap:5px}
+ .discard{padding:5px}
+ .discard h3{font-size:10px}
+ .discard>.tiles{grid-template-columns:repeat(auto-fill,22px);grid-auto-rows:30px;gap:2px}
+ .discard .mini{width:22px;min-width:22px;height:30px;min-height:30px;flex-basis:22px}
+ .meld-row{max-height:38px}
+ .meld-row .mini{width:19px;min-width:19px;height:26px;min-height:26px;flex-basis:19px}
+}
 </style></head><body><header><b>🀄 狗蛋的童年 · 云南七星烂麻将</b><a href="../index.html">返回麻将首页</a></header><main>
 <div class="toolbar"><div class="pill">四人本地试玩 · 你是东家</div><button class="btn secondary" id="restart">重新开局</button></div>
 <section class="table"><div class="seats" id="opponents"></div><div class="middle"><div class="wall" id="wallPanel"><strong id="wallCount">83</strong>剩余牌数<div id="turnLabel"></div><div class="hint">四家弃牌独立显示</div></div><div class="discard-grid" id="discardGrid"></div></div><div class="status" id="message"></div></section>
@@ -177,7 +201,7 @@ const points={
 5:[[29,34],[71,34],[50,70],[29,106],[71,106]],
 6:[[29,27],[29,70],[29,113],[71,27],[71,70],[71,113]],
 7:[[29,25],[50,43],[71,61],[29,91],[71,91],[29,119],[71,119]],
-8:[[29,27],[71,27],[17,70],[39,70],[61,70],[83,70],[29,113],[71,113]],
+8:[[29,22],[71,22],[29,54],[71,54],[29,86],[71,86],[29,118],[71,118]],
 9:[[29,27],[50,27],[71,27],[29,70],[50,70],[71,70],[29,113],[50,113],[71,113]]
 };
 const colors=["#2476bd","#c83c32","#31834d"];
@@ -185,6 +209,7 @@ return svg((points[n]||points[1]).map((p,i)=>'<circle cx="'+p[0]+'" cy="'+p[1]+'
 }
 if(s==="s"){
 if(n===1)return svg('<path d="M23 88 Q35 45 62 52 Q79 56 76 75 Q68 94 44 88Z" fill="#2d814c" stroke="#174e32" stroke-width="3"/><circle cx="68" cy="43" r="9" fill="#2d814c"/><path d="M76 42 l13 5 -13 4Z" fill="#d34b32"/><path d="M31 84 Q13 95 12 113 Q35 106 48 91Z" fill="#28734a"/><path d="M47 62 Q34 38 25 28 Q49 30 60 55Z" fill="#b53c32"/><circle cx="71" cy="41" r="2.5" fill="#fff"/>');
+if(n===8){const rods=[[[15,27],[32,52]],[[32,52],[49,27]],[[51,27],[68,52]],[[68,52],[85,27]],[[15,88],[32,113]],[[32,113],[49,88]],[[51,88],[68,113]],[[68,113],[85,88]]];return svg(rods.map(p=>'<g><path d="M'+p[0][0]+' '+p[0][1]+' L'+p[1][0]+' '+p[1][1]+'" stroke="#145b35" stroke-width="8" stroke-linecap="round"/><path d="M'+p[0][0]+' '+p[0][1]+' L'+p[1][0]+' '+p[1][1]+'" stroke="#75bd70" stroke-width="4" stroke-linecap="round"/></g>').join(""));}
 const pts={
 2:[[50,36],[50,104]],
 3:[[50,34],[32,103],[68,103]],
