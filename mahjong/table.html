@@ -183,45 +183,8 @@ const h={E:"東",S:"南",W:"西",N:"北",C:"中",F:"發",P:"白"}[t]||t;
 const color=t==="F"?"#18804b":t==="P"?"#2875aa":"#c33730";
 return svg('<text x="50" y="91" text-anchor="middle" font-size="'+(t==="P"?54:55)+'" font-weight="900" fill="'+color+'" font-family="Microsoft YaHei,SimHei,sans-serif">'+h+'</text>');
 }
-function discardTileMarkup(t){
-const n=Number(t[1]),s=t[0];
-const svg=(body)=>'<svg class="tile-art" viewBox="0 0 100 140" preserveAspectRatio="xMidYMid meet" aria-hidden="true">'+body+'</svg>';
-if(s==="p"){
-const points={
-1:[[50,70]],
-2:[[29,39],[71,101]],
-3:[[29,39],[50,70],[71,101]],
-4:[[29,34],[71,34],[29,106],[71,106]],
-5:[[29,34],[71,34],[50,70],[29,106],[71,106]],
-6:[[29,30],[29,70],[29,110],[71,30],[71,70],[71,110]],
-7:[[29,30],[71,30],[29,70],[50,70],[71,70],[29,110],[71,110]],
-8:[[29,30],[71,30],[17,70],[39,70],[61,70],[83,70],[29,110],[71,110]],
-9:[[29,30],[50,30],[71,30],[29,70],[50,70],[71,70],[29,110],[50,110],[71,110]]
-
-};
-const colors=["#2476bd","#c83c32","#31834d"];
-return svg((points[n]||points[1]).map((p,i)=>'<circle cx="'+p[0]+'" cy="'+p[1]+'" r="10.5" fill="'+colors[(i+n)%3]+'" stroke="#fff" stroke-width="2"/><circle cx="'+(p[0]-3)+'" cy="'+(p[1]-3)+'" r="2.7" fill="#ffffff" opacity=".55"/>').join(""));
-}
-if(s==="s"){
-if(n===1)return svg('<path d="M23 88 Q35 45 62 52 Q79 56 76 75 Q68 94 44 88Z" fill="#2d814c" stroke="#174e32" stroke-width="3"/><circle cx="68" cy="43" r="9" fill="#2d814c"/><path d="M76 42 l13 5 -13 4Z" fill="#d34b32"/><path d="M31 84 Q13 95 12 113 Q35 106 48 91Z" fill="#28734a"/><path d="M47 62 Q34 38 25 28 Q49 30 60 55Z" fill="#b53c32"/><circle cx="71" cy="41" r="2.5" fill="#fff"/>');
-const pts={
-2:[[31,38],[69,102]],3:[[28,35],[50,70],[72,105]],
-4:[[29,34],[71,34],[29,106],[71,106]],
-5:[[29,34],[71,34],[50,70],[29,106],[71,106]],
-6:[[27,27],[27,70],[27,113],[73,27],[73,70],[73,113]],
-7:[[27,25],[27,62],[27,99],[73,25],[73,62],[73,99],[50,117]],
-8:[[27,25],[27,62],[27,99],[73,25],[73,62],[73,99],[50,25],[50,99]],
-9:[[27,25],[27,62],[27,99],[50,25],[50,62],[50,99],[73,25],[73,62],[73,99]]
-};
-return svg((pts[n]||pts[2]).map((p,i)=>'<g><rect x="'+(p[0]-5)+'" y="'+(p[1]-19)+'" width="10" height="38" rx="5" fill="'+(i%3===0?'#c74335':'#26804a')+'" stroke="#155331" stroke-width="1.5"/><path d="M'+(p[0]-5)+' '+(p[1]-8)+'h10 M'+(p[0]-5)+' '+(p[1]+8)+'h10" stroke="#d8e9a5" stroke-width="2"/></g>').join(""));
-}
-if(s==="m")return svg('<text x="50" y="67" text-anchor="middle" font-size="43" font-weight="900" fill="#c33730" font-family="Arial,Microsoft YaHei,sans-serif">'+n+'</text><text x="50" y="111" text-anchor="middle" font-size="40" font-weight="900" fill="#c33730" font-family="Microsoft YaHei,sans-serif">萬</text>');
-const h={E:"東",S:"南",W:"西",N:"北",C:"中",F:"發",P:"白"}[t]||t;
-const color=t==="F"?"#18804b":t==="P"?"#2875aa":"#c33730";
-return svg('<text x="50" y="91" text-anchor="middle" font-size="'+(t==="P"?54:55)+'" font-weight="900" fill="'+color+'" font-family="Microsoft YaHei,SimHei,sans-serif">'+h+'</text>');
-}
 function log(s){logItems.unshift(s);logItems=logItems.slice(0,20);$("log").innerHTML=logItems.map(x=>"<div>"+x+"</div>").join("")}function say(s){$("message").textContent=s}
-function render(){$("wallCount").textContent=game.wall.length;$("handCount").textContent="（"+game.hands[0].length+"张）";$("phase").textContent=ended?"本局结束":phase==="human-discard"?"请出牌":phase==="human-win"?"可以胡牌":phase==="human-claim"?"选择副露":"AI行动中";$("turnLabel").textContent=ended?"牌局结束":phase.startsWith("human")?"轮到你":names[game.turn]+"行动";$("hand").innerHTML="";M.sortHand(game.hands[0]).forEach(t=>{const b=document.createElement("button");b.className="tile "+(t[0]==="m"?"red":t[0]==="s"?"green":"")+(selected===t?" selected":"");b.innerHTML=tileMarkup(t);b.disabled=phase!=="human-discard";b.onclick=()=>{if(selected===t){discardHuman();return}selected=t;render()};$("hand").appendChild(b)});$("discardBtn").disabled=phase!=="human-discard"||!selected;$("winBtn").disabled=phase!=="human-win";$("continueBtn").hidden=!(pendingWin||phase==="human-claim");$("claimActions").innerHTML="";if(phase==="human-claim"){claimOptions.forEach((c,i)=>{const b=document.createElement("button");b.className="btn secondary";b.textContent=c.type==="pong"?"碰":c.type==="kong"?"杠":"吃 "+c.tiles.map(M.tileLabel).join("、");b.onclick=()=>claimDiscard(i);$("claimActions").appendChild(b)});const p=document.createElement("button");p.className="btn secondary";p.textContent="不吃不碰，放过";p.onclick=passClaim;$("claimActions").appendChild(p)}$("discardGrid").innerHTML=game.seats.map((s,i)=>'<div class="discard player-'+i+'"><h3>'+names[i]+(game.turn===i&&!ended?" · 正在行动":"")+(i===0?" · 你的弃牌":" · 弃牌区") +'</h3><div class="tiles">'+game.discards[i].map(t=>'<span class="mini">'+discardTileMarkup(t)+'</span>').join("")+'</div><div class="meld-row"><div class="meld-label">副露 · '+game.melds[i].length+' 组</div><div class="tiles">'+game.melds[i].map(m=>m.tiles.map(t=>'<span class="mini">'+discardTileMarkup(t)+'</span>').join("")).join("")+'</div></div></div>').join("");$("opponents").innerHTML=game.seats.slice(1).map((s,i)=>'<div class="seat '+(game.turn===i+1&&!ended?"active":"")+'"><b>'+names[i+1]+'</b><small>'+game.hands[i+1].length+' 张手牌 · '+game.discards[i+1].length+' 张弃牌 · '+game.melds[i+1].length+' 组副露</small></div>').join("")}
+function render(){$("wallCount").textContent=game.wall.length;$("handCount").textContent="（"+game.hands[0].length+"张）";$("phase").textContent=ended?"本局结束":phase==="human-discard"?"请出牌":phase==="human-win"?"可以胡牌":phase==="human-claim"?"选择副露":"AI行动中";$("turnLabel").textContent=ended?"牌局结束":phase.startsWith("human")?"轮到你":names[game.turn]+"行动";$("hand").innerHTML="";M.sortHand(game.hands[0]).forEach(t=>{const b=document.createElement("button");b.className="tile "+(t[0]==="m"?"red":t[0]==="s"?"green":"")+(selected===t?" selected":"");b.innerHTML=tileMarkup(t);b.disabled=phase!=="human-discard";b.onclick=()=>{if(selected===t){discardHuman();return}selected=t;render()};$("hand").appendChild(b)});$("discardBtn").disabled=phase!=="human-discard"||!selected;$("winBtn").disabled=phase!=="human-win";$("continueBtn").hidden=!(pendingWin||phase==="human-claim");$("claimActions").innerHTML="";if(phase==="human-claim"){claimOptions.forEach((c,i)=>{const b=document.createElement("button");b.className="btn secondary";b.textContent=c.type==="pong"?"碰":c.type==="kong"?"杠":"吃 "+c.tiles.map(M.tileLabel).join("、");b.onclick=()=>claimDiscard(i);$("claimActions").appendChild(b)});const p=document.createElement("button");p.className="btn secondary";p.textContent="不吃不碰，放过";p.onclick=passClaim;$("claimActions").appendChild(p)}$("discardGrid").innerHTML=game.seats.map((s,i)=>'<div class="discard player-'+i+'"><h3>'+names[i]+(game.turn===i&&!ended?" · 正在行动":"")+(i===0?" · 你的弃牌":" · 弃牌区") +'</h3><div class="tiles">'+game.discards[i].map(t=>'<span class="mini">'+tileMarkup(t)+'</span>').join("")+'</div><div class="meld-row"><div class="meld-label">副露 · '+game.melds[i].length+' 组</div><div class="tiles">'+game.melds[i].map(m=>m.tiles.map(t=>'<span class="mini">'+tileMarkup(t)+'</span>').join("")).join("")+'</div></div></div>').join("");$("opponents").innerHTML=game.seats.slice(1).map((s,i)=>'<div class="seat '+(game.turn===i+1&&!ended?"active":"")+'"><b>'+names[i+1]+'</b><small>'+game.hands[i+1].length+' 张手牌 · '+game.discards[i+1].length+' 张弃牌 · '+game.melds[i+1].length+' 组副露</small></div>').join("")}
 function start(){game=M.createGame({roomId:"local",hostId:"local-player",mode:"four"});game.seats.forEach((s,i)=>{if(i){s.kind="ai";s.name=names[i];s.playerId=null}});selected=null;phase="human-discard";pendingWin=false;ended=false;pendingDiscard=null;claimOptions=[];pendingAIDiscard=null;logItems=[];log("新的一局开始，你是庄家，拿到14张牌。");say("你是庄家，请选择一张手牌打出。");render()}
 function draw(seat){if(!game.wall.length){ended=true;phase="ended";say("牌墙已摸完，本局黄庄。");log("牌墙摸完，流局。");return null}const t=game.wall.pop();game.hands[seat].push(t);return t}
 function checkHumanWin(){if(M.checkWin(game.hands[0],game.melds[0]).win){phase="human-win";say("检测到可胡牌！点击「胡牌」结束本局。");return true}return false}
