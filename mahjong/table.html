@@ -219,10 +219,10 @@ header a{color:#477d63}
  .table{box-shadow:inset 0 0 0 1px #fff9e8,0 10px 24px #315c4720}
 }
 </style></head><body><header><b>🀄 狗蛋的童年 · 云南七星烂麻将</b><a href="../index.html">返回麻将首页</a></header><main>
-<div class="toolbar"><div class="pill">四人本地试玩 · 你是东家</div><button class="btn secondary" id="restart">重新开局</button></div>
+<div class="toolbar"><div class="pill">四人本地试玩 · 你是东家</div><div style="display:flex;gap:8px;flex-wrap:wrap"><button class="btn secondary" id="backgroundAdminBtn" hidden>桌面背景设置</button><button class="btn secondary" id="restart">重新开局</button></div></div><section id="backgroundAdminPanel" class="hand-area" hidden style="margin:12px 0"><div class="hand-head"><b>全局桌面背景设置（仅管理员）</b><button class="btn secondary" id="backgroundCloseBtn">关闭</button></div><p class="hint">选择纯色或填写图片网址，保存后所有玩家进入游戏都会看到相同背景。</p><div style="display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin:12px 0"><label>背景类型 <select id="backgroundType"><option value="color">纯色</option><option value="image">图片网址</option></select></label><label id="backgroundColorWrap">颜色 <input id="backgroundColor" type="color" value="#bce5cf"></label><label id="backgroundImageWrap" hidden style="flex:1;min-width:220px">图片 HTTPS/HTTP 地址 <input id="backgroundImageUrl" type="url" placeholder="https://..."></label><label>图片显示 <select id="backgroundFit"><option value="cover">铺满桌面</option><option value="contain">完整显示</option></select></label></div><div id="backgroundPreview" style="height:100px;border-radius:12px;border:1px solid #9bc9ad;background:#bce5cf;margin:10px 0"></div><div style="display:flex;gap:8px;flex-wrap:wrap"><button class="btn" id="backgroundSaveBtn">保存并应用</button><button class="btn secondary" id="backgroundDefaultBtn">恢复默认薄荷绿</button></div><div id="backgroundAdminStatus" class="hint" role="status"></div></section>
 <section class="table"><div class="seats" id="opponents"></div><div class="middle"><div class="wall" id="wallPanel"><strong id="wallCount">83</strong>剩余牌数<div id="turnLabel"></div><div class="hint">四家弃牌独立显示</div></div><div class="discard-grid" id="discardGrid"></div></div><div class="status" id="message"></div></section>
 <section class="hand-area"><div class="hand-head"><b>我的手牌 <span id="handCount"></span></b><span class="pill" id="phase"></span></div><div class="hand" id="hand"></div><div class="actions"><button class="btn" id="discardBtn" disabled>打出选中的牌</button><button class="btn" id="winBtn" disabled>胡牌</button><button class="btn secondary" id="continueBtn" hidden>放过 / 继续</button></div><div class="claim-actions" id="claimActions"></div><div class="hint">点击一张手牌选中，再点一次同一张牌即可打出；也可点击「打出选中的牌」。吃牌仅限上家；碰、杠可响应其他座位。杠后自动补牌。</div></section><div class="log" id="log"></div></main>
-<script src="./engine.js"></script><script>
+<script src="https://telegram.org/js/telegram-web-app.js"></script><script src="./engine.js"></script><script>
 (()=>{const M=GouDanMahjong,$=id=>document.getElementById(id);let game,selected=null,phase="human-discard",pendingWin=false,ended=false,logItems=[],pendingDiscard=null,claimOptions=[],pendingAIDiscard=null;const names=["你（东）","南家 AI","西家 AI","北家 AI"];function tileMarkup(t){
 const n=Number(t[1]),s=t[0];
 const svg=(body)=>'<svg class="tile-art" viewBox="0 0 100 140" preserveAspectRatio="xMidYMid meet" aria-hidden="true">'+body+'</svg>';
@@ -285,4 +285,96 @@ function runAI(){if(ended)return;let needsDraw=true;
  game.turn=(seat+1)%4;if(game.turn===0){if(!draw(0)){render();return}phase="human-discard";if(checkHumanWin()){render();return}say("轮到你摸牌后出牌。");render();return}}
 }
 $("discardBtn").onclick=discardHuman;$("winBtn").onclick=()=>{if(phase!=="human-win")return;ended=true;pendingWin=false;phase="ended";say("胡牌成功！本地试玩模式暂不计算积分。");log("你胡牌了。");render()};$("continueBtn").onclick=()=>{if(phase==="human-claim"){passClaim();return}if(!pendingWin)return;pendingWin=false;game.turn=(game.lastDiscard.from+1)%4;phase="ai";say("你选择放过，牌局继续。");render();if(game.turn===0){if(draw(0)){phase="human-discard";checkHumanWin();render()}}else runAI()};$("restart").onclick=start;start()})();
+</script>
+<script>
+(()=> {
+  const API = "https://plain-wind-4fe7mahjong-admin-api.sslyssly159.workers.dev";
+  const ADMIN_ID = "8897098652";
+  const tg = window.Telegram && window.Telegram.WebApp;
+  const btn = document.getElementById("backgroundAdminBtn");
+  const panel = document.getElementById("backgroundAdminPanel");
+  if (!btn || !panel) return;
+  if (tg && tg.initDataUnsafe && tg.initDataUnsafe.user &&
+      String(tg.initDataUnsafe.user.id) === ADMIN_ID && tg.initData) {
+    btn.hidden = false;
+    tg.ready();
+  }
+  const type = document.getElementById("backgroundType");
+  const color = document.getElementById("backgroundColor");
+  const imageUrl = document.getElementById("backgroundImageUrl");
+  const fit = document.getElementById("backgroundFit");
+  const colorWrap = document.getElementById("backgroundColorWrap");
+  const imageWrap = document.getElementById("backgroundImageWrap");
+  const preview = document.getElementById("backgroundPreview");
+  const status = document.getElementById("backgroundAdminStatus");
+  function previewValue(valueType, value, imageFit) {
+    preview.style.backgroundColor = valueType === "color" ? value : "#bce5cf";
+    preview.style.backgroundImage = valueType === "image" && value ? 'url("' + value.replace(/["\\]/g, "") + '")' : "none";
+    preview.style.backgroundSize = imageFit || "cover";
+    preview.style.backgroundPosition = "center";
+    preview.style.backgroundRepeat = "no-repeat";
+  }
+  function updateFields() {
+    const isImage = type.value === "image";
+    colorWrap.hidden = isImage;
+    imageWrap.hidden = !isImage;
+    previewValue(type.value, isImage ? imageUrl.value : color.value, fit.value);
+  }
+  function applyBackground(bg) {
+    const table = document.querySelector(".table");
+    if (!table || !bg) return;
+    if (bg.type === "image") {
+      table.style.backgroundImage = 'url("' + bg.value.replace(/["\\]/g, "") + '")';
+      table.style.backgroundSize = bg.fit || "cover";
+      table.style.backgroundPosition = "center";
+      table.style.backgroundRepeat = "no-repeat";
+    } else {
+      table.style.backgroundImage = "radial-gradient(ellipse at center, " + bg.value + " 0%, " + bg.value + " 100%)";
+      table.style.backgroundSize = "cover";
+    }
+  }
+  async function loadBackground() {
+    try {
+      const response = await fetch(API + "/background", {cache:"no-store"});
+      const data = await response.json();
+      if (data.success && data.background) applyBackground(data.background);
+    } catch (e) {
+      console.warn("麻将桌面背景读取失败", e);
+    }
+  }
+  btn.addEventListener("click", () => { panel.hidden = !panel.hidden; });
+  document.getElementById("backgroundCloseBtn").addEventListener("click", () => { panel.hidden = true; });
+  type.addEventListener("change", updateFields);
+  color.addEventListener("input", updateFields);
+  imageUrl.addEventListener("input", updateFields);
+  fit.addEventListener("change", updateFields);
+  document.getElementById("backgroundDefaultBtn").addEventListener("click", () => {
+    type.value = "color"; color.value = "#bce5cf"; imageUrl.value = "";
+    fit.value = "cover"; updateFields();
+  });
+  document.getElementById("backgroundSaveBtn").addEventListener("click", async () => {
+    if (!tg || !tg.initData) {
+      status.textContent = "请从 Telegram 小程序内打开游戏后再保存设置。";
+      return;
+    }
+    const value = type.value === "image" ? imageUrl.value.trim() : color.value;
+    if (!value) { status.textContent = "请先填写图片网址。"; return; }
+    status.textContent = "正在保存…";
+    try {
+      const response = await fetch(API + "/background", {
+        method:"POST",
+        headers:{"Content-Type":"application/json","X-Telegram-Init-Data":tg.initData},
+        body:JSON.stringify({background:{type:type.value,value,fit:fit.value}})
+      });
+      const data = await response.json();
+      if (!response.ok || !data.success) throw new Error(data.error || "保存失败");
+      applyBackground(data.background);
+      status.textContent = "保存成功，所有玩家将使用此背景。";
+    } catch (e) {
+      status.textContent = "保存失败：" + e.message;
+    }
+  });
+  updateFields();
+  loadBackground();
+})();
 </script></body></html>
