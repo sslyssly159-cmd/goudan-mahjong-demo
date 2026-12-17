@@ -106,6 +106,33 @@ main{max-width:1240px;padding:20px}
 .tile .face.bamboo{padding:7px 10px;gap:3px}.tile .face.bamboo .stick{width:6px}
 @media(max-width:650px){.tile .face.circles{padding:7px;gap:2px}.tile .face .pip{width:9px}.tile .face.bamboo{padding:6px;gap:2px}.tile .face.bamboo .stick{width:5px}.mini .face .pip{width:5px}.face.honor .rank{font-size:24px}}
 
+
+/* 牌面图案修复：统一网格，避免竹牌图案重叠与错位 */
+.face.circles{display:grid!important;grid-template:repeat(3,minmax(0,1fr))/repeat(3,minmax(0,1fr))!important;align-items:center;justify-items:center;width:100%;height:100%;padding:6px!important;gap:2px!important}
+.face.circles .pip{width:clamp(7px,1.15vw,13px);height:auto;aspect-ratio:1;border-radius:50%;display:block;margin:0;box-sizing:border-box}
+.face.bamboo:not(.bamboo-one){display:grid!important;grid-template:repeat(3,minmax(0,1fr))/repeat(3,minmax(0,1fr))!important;align-items:center;justify-items:center;width:100%;height:100%;padding:6px!important;gap:2px!important}
+.face.bamboo .stick{position:relative;display:block;width:clamp(5px,.75vw,8px);height:82%;min-height:10px;margin:0;border-radius:5px;background:linear-gradient(90deg,#14552f 0%,#65b96a 45%,#1e6b3c 100%);border:1px solid #174e2b;box-shadow:1px 1px 1px #0003;align-self:center;justify-self:center}
+.face.bamboo .stick:before,.face.bamboo .stick:after{content:"";position:absolute;left:-1px;width:calc(100% + 2px);height:2px;background:#d8e9a5}
+.face.bamboo .stick:before{top:24%}.face.bamboo .stick:after{bottom:22%}
+.face.bamboo .stick.redtip{background:linear-gradient(90deg,#9f2927,#f0a04d 48%,#a52e28)}
+.face.bamboo-one{position:relative;display:block!important;width:100%;height:100%;padding:0!important}
+.face.character{display:flex!important;flex-direction:column;align-items:center;justify-content:center;gap:0!important}
+.face.character .rank{font-size:clamp(17px,2.1vw,25px);font-weight:1000;line-height:1.05}
+.face.character .suit{font-size:clamp(15px,1.9vw,23px);font-weight:1000;line-height:1.05}
+.face.honor{display:flex!important;align-items:center;justify-content:center}
+.face.honor .rank{font-size:clamp(23px,3vw,34px);font-weight:1000;line-height:1}
+.mini .face.circles,.mini .face.bamboo:not(.bamboo-one){padding:3px!important;gap:1px!important}
+.mini .face.circles .pip{width:5px}
+.mini .face.bamboo .stick{width:4px;min-height:7px}
+.mini .face.character .rank{font-size:12px}.mini .face.character .suit{font-size:11px}
+.mini .face.honor .rank{font-size:17px}
+.tile .face.circles,.tile .face.bamboo:not(.bamboo-one){padding:6px!important;gap:2px!important}
+.tile .face.circles .pip{width:clamp(8px,1vw,12px)}
+.tile .face.bamboo .stick{width:6px;min-height:12px}
+.tile .face.character .rank{font-size:24px}.tile .face.character .suit{font-size:21px}
+.tile .face.honor .rank{font-size:31px}
+@media(max-width:650px){.tile .face.circles,.tile .face.bamboo:not(.bamboo-one){padding:5px!important;gap:1px!important}.tile .face.circles .pip{width:8px}.tile .face.bamboo .stick{width:5px;min-height:10px}.tile .face.character .rank{font-size:21px}.tile .face.character .suit{font-size:18px}.tile .face.honor .rank{font-size:26px}}
+
 </style></head><body><header><b>🀄 狗蛋的童年 · 云南七星烂麻将</b><a href="../index.html">返回麻将首页</a></header><main>
 <div class="toolbar"><div class="pill">四人本地试玩 · 你是东家</div><button class="btn secondary" id="restart">重新开局</button></div>
 <section class="table"><div class="seats" id="opponents"></div><div class="middle"><div class="wall" id="wallPanel"><strong id="wallCount">83</strong>剩余牌数<div id="turnLabel"></div><div class="hint">四家弃牌独立显示</div></div><div class="discard-grid" id="discardGrid"></div></div><div class="status" id="message"></div></section>
@@ -114,13 +141,14 @@ main{max-width:1240px;padding:20px}
 (()=>{const M=GouDanMahjong,$=id=>document.getElementById(id);let game,selected=null,phase="human-discard",pendingWin=false,ended=false,logItems=[],pendingDiscard=null,claimOptions=[],pendingAIDiscard=null;const names=["你（东）","南家 AI","西家 AI","北家 AI"];function tileMarkup(t){
 const n=Number(t[1]),s=t[0];
 if(s==="p"){
-const patterns={1:[[2,2]],2:[[1,1],[3,3]],3:[[1,1],[2,2],[3,3]],4:[[1,1],[1,3],[3,1],[3,3]],5:[[1,1],[1,3],[2,2],[3,1],[3,3]],6:[[1,1],[2,1],[3,1],[1,3],[2,3],[3,3]],7:[[1,1],[2,1],[3,1],[1,3],[2,3],[3,3],[1,2]],8:[[1,1],[2,1],[3,1],[1,3],[2,3],[3,3],[1,2],[3,2]],9:[[1,1],[2,1],[3,1],[1,2],[2,2],[3,2],[1,3],[2,3],[3,3]]};
-const colors=["blue","red","green"];return '<span class="face circles pips p'+n+'">'+(patterns[n]||patterns[1]).map((xy,i)=>'<i class="pip '+colors[(i+n)%3]+'" style="grid-row:'+xy[0]+';grid-column:'+xy[1]+'"></i>').join("")+'</span>';
+const patterns={1:[[2,2]],2:[[1,1],[3,3]],3:[[1,1],[2,2],[3,3]],4:[[1,1],[1,3],[3,1],[3,3]],5:[[1,1],[1,3],[2,2],[3,1],[3,3]],6:[[1,1],[2,1],[3,1],[1,3],[2,3],[3,3]],7:[[1,1],[2,1],[3,1],[1,3],[2,3],[3,3],[2,2]],8:[[1,1],[2,1],[3,1],[1,3],[2,3],[3,3],[1,2],[3,2]],9:[[1,1],[2,1],[3,1],[1,2],[2,2],[3,2],[1,3],[2,3],[3,3]]};
+const colors=["blue","red","green"];
+return '<span class="face circles">'+(patterns[n]||patterns[1]).map((xy,i)=>'<i class="pip '+colors[(i+n)%3]+'" style="grid-row:'+xy[0]+';grid-column:'+xy[1]+'"></i>').join("")+'</span>';
 }
 if(s==="s"){
 if(n===1)return '<span class="face bamboo bamboo-one"><i class="bird-head"></i><i class="bird-body"></i><i class="bird-tail"></i><i class="bird-wing"></i></span>';
-const sticks=[];for(let i=0;i<n;i++)sticks.push('<i class="stick '+(i%3===0?"redtip":"")+'"></i>');
-return '<span class="face bamboo bamboo-'+n+'">'+sticks.join("")+'</span>';
+const patterns={2:[[1,1],[3,3]],3:[[1,1],[2,2],[3,3]],4:[[1,1],[1,3],[3,1],[3,3]],5:[[1,1],[1,3],[2,2],[3,1],[3,3]],6:[[1,1],[2,1],[3,1],[1,3],[2,3],[3,3]],7:[[1,1],[2,1],[3,1],[1,3],[2,3],[3,3],[2,2]],8:[[1,1],[2,1],[3,1],[1,2],[3,2],[1,3],[2,3],[3,3]],9:[[1,1],[2,1],[3,1],[1,2],[2,2],[3,2],[1,3],[2,3],[3,3]]};
+return '<span class="face bamboo bamboo-'+n+'">'+(patterns[n]||patterns[2]).map((xy,i)=>'<i class="stick '+(i%3===0?"redtip":"")+'" style="grid-row:'+xy[0]+';grid-column:'+xy[1]+';transform:none"></i>').join("")+'</span>';
 }
 if(s==="m")return '<span class="face character"><span class="rank">'+n+'</span><span class="suit">萬</span></span>';
 const h={E:"東",S:"南",W:"西",N:"北",C:"中",F:"發",P:"白"}[t]||t;
