@@ -184,6 +184,40 @@ main{max-width:1240px;padding:20px}
  .meld-row{max-height:38px}
  .meld-row .mini{width:19px;min-width:19px;height:26px;min-height:26px;flex-basis:19px}
 }
+
+/* 清新主题：薄荷绿牌桌、浅玉色信息区与柔和木质边框；保持原有桌面结构和尺寸 */
+:root{color-scheme:light;--line:#b8d8c8;--gold:#9a7138;--muted:#587568}
+body{background:radial-gradient(ellipse at 50% 0%,#ffffff 0%,#e7f5ed 42%,#d4e9df 100%);color:#244638}
+header{border-bottom:1px solid #b8d8c8}
+header a{color:#477d63}
+.toolbar .pill,.pill{background:#f7fcf8;border-color:#b8d8c8;color:#47745d}
+.table{background:radial-gradient(ellipse at center,#bce5cf 0%,#a8d9bf 58%,#91c9aa 100%);border-color:#c9a879;box-shadow:inset 0 0 0 2px #fff9e8,inset 0 0 38px #4c997033,0 16px 38px #315c4726}
+.seat{background:linear-gradient(145deg,#f8fdf9,#e6f4eb);border-color:#a8cfb8;box-shadow:0 3px 10px #47745d18}
+.seat b{color:#28543f}
+.seat small{color:#587768}
+.seat.active{background:linear-gradient(145deg,#fff4d8,#f5e4b9);border-color:#c99d54;box-shadow:0 0 0 2px #e8c77b55,0 4px 12px #6e58301c}
+.wall{background:#eaf7ef;border-color:#9bc9ad;color:#426b56;box-shadow:0 4px 12px #47745d18}
+.wall strong{color:#477d5c}
+.discard{background:linear-gradient(145deg,#f7fcf8,#e5f3e9);border-color:#a6cfb5;box-shadow:inset 0 1px #fff,0 4px 12px #47745d16}
+.discard h3{color:#477653;border-bottom-color:#b8d8c8}
+.meld-row{border-top-color:#bdd9c8}
+.meld-label{color:#648371}
+.status{background:linear-gradient(90deg,#f4fbf6,#e1f2e7,#f4fbf6);border-color:#a9cfb7;color:#315c45;box-shadow:0 3px 10px #47745d15}
+.hand-area{background:linear-gradient(145deg,#f5fbf6,#e2f1e7);border-color:#a8cdb5;box-shadow:0 7px 20px #315c4718}
+.hand-head b{color:#315c45}
+.hand-head .pill{background:#f9fdf9;border-color:#b8d8c8;color:#557c61}
+.hand{scrollbar-color:#9bbda6 #e2f1e7}
+.tile{box-shadow:0 3px 0 #c7c1ad,0 5px 9px #315c4720}
+.tile.selected{outline-color:#d5a84e;box-shadow:0 6px 0 #c7c1ad,0 0 0 4px #e6c47766}
+.btn{background:linear-gradient(135deg,#f5dfad,#d6b477);color:#354b3c;box-shadow:0 3px 0 #b18a50}
+.btn.secondary{background:linear-gradient(145deg,#e7f4eb,#cde5d5);border-color:#9bc5aa;color:#315c45;box-shadow:0 3px 0 #a8c9b2}
+.hint{color:#5d7d6b}
+.log{background:#f3faf5;border-color:#b5d5c1;color:#456653}
+.log div+div{border-top-color:#d7e9dc}
+.discard>.tiles{scrollbar-color:#9bbda6 #e7f3eb}
+@media(max-width:650px){
+ .table{box-shadow:inset 0 0 0 1px #fff9e8,0 10px 24px #315c4720}
+}
 </style></head><body><header><b>🀄 狗蛋的童年 · 云南七星烂麻将</b><a href="../index.html">返回麻将首页</a></header><main>
 <div class="toolbar"><div class="pill">四人本地试玩 · 你是东家</div><button class="btn secondary" id="restart">重新开局</button></div>
 <section class="table"><div class="seats" id="opponents"></div><div class="middle"><div class="wall" id="wallPanel"><strong id="wallCount">83</strong>剩余牌数<div id="turnLabel"></div><div class="hint">四家弃牌独立显示</div></div><div class="discard-grid" id="discardGrid"></div></div><div class="status" id="message"></div></section>
